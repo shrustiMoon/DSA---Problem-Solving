@@ -1,12 +1,12 @@
 class Solution {
 public:
     int reverseDegree(string s) {
-        int sum = 0;
-        int reverse_index = 0;
+        int product = 0;
         for(int i=0; i<s.size(); i++){
-            reverse_index = 26 - (s[i]-'a');
-            sum = sum + (reverse_index * (i+1));
+            int rev_idx = 26-(s[i]-'a');
+            int idx = (i+1);
+            product = product + (rev_idx * idx);
         }
-        return sum;
+        return product;
     }
 };
