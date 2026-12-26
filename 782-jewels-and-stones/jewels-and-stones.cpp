@@ -1,16 +1,18 @@
 class Solution {
 public:
     int numJewelsInStones(string jewels, string stones) {
-        int cnt = 0;
-        unordered_set<char>st;
+        // Take a unordered set to store the jewels
+        unordered_set<int>st;
         for(char ch : jewels){
             st.insert(ch);
         }
-        for(char c : stones){
-            if(st.count(c)){
-                cnt++;
+        // Take a count = 0 variables & traverse
+        int count = 0;
+        for(int i=0; i<stones.size(); i++){
+            if(st.find(stones[i])!=st.end()){
+                count++;
             }
         }
-        return cnt;
+        return count;
     }
 };
