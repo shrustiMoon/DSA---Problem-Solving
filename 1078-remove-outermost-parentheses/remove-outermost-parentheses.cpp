@@ -6,14 +6,14 @@ public:
         for(char ch : s){
             if(ch == '('){
                 if(count > 0){
-                    ans = ans + ch;
+                    ans += ch;
                 }
                 count++;
             }
-            else {
+            else{
                 count--;
                 if(count > 0){
-                    ans = ans + ch;
+                    ans += ch;
                 }
             }
         }
