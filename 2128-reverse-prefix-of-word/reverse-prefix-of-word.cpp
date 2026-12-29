@@ -1,15 +1,16 @@
 class Solution {
 public:
     string reversePrefix(string word, char ch) {
-        int end_index = -1;
+        int index = -1;
         for(int i=0; i<word.size(); i++){
-            if(word[i] == ch){
-                end_index = i;
+            if(word[i]==ch){
+                index = i;
                 break;
             }
         }
-
-        reverse(word.begin(), word.begin() + end_index + 1);
+        if(index != -1){
+            reverse(word.begin(), word.begin()+index+1);
+        }
         return word;
     }
 };
