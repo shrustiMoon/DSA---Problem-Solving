@@ -1,14 +1,15 @@
 class Solution {
 public:
     int countMatches(vector<vector<string>>& items, string ruleKey, string ruleValue) {
-        int index;
         int cnt = 0;
-        if(ruleKey == "type") index = 0;
-        else if(ruleKey == "color") index = 1;
-        else index = 2;
-
         for(int i=0; i<items.size(); i++){
-                if(items[i][index] == ruleValue){
+                if(ruleKey == "type" && ruleValue == items[i][0]){
+                    cnt++;
+                }
+                else if(ruleKey == "color" && ruleValue == items[i][1]){
+                    cnt++;
+                }
+                else if(ruleKey == "name" && ruleValue == items[i][2]){
                     cnt++;
                 }
         }
