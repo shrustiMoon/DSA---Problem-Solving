@@ -1,11 +1,15 @@
 class Solution {
 public:
     bool checkIfPangram(string sentence) {
-        map<char, int>mpp;
+        int freq[26] = {0};
         for(int i=0; i<sentence.size(); i++){
-            mpp[sentence[i]]++;
+            freq[sentence[i]-'a']++;
         }
-        if(mpp.size() == 26) return true;
-        else return false;
+        for(int i=0; i<26; i++){
+            if(freq[i]==0){
+                return false;
+            }
+        }
+        return true;
     }
 };
