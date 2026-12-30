@@ -1,20 +1,19 @@
 class Solution {
 public:
     string kthDistinct(vector<string>& arr, int k) {
-        map<string, int>mpp;
-
-        // Count the frequencies
+        unordered_map<string, int>mp;
+        int cnt = 0;
+        // Store each string and its freq in map
         for(int i=0; i<arr.size(); i++){
-            mpp[arr[i]]++;
+            mp[arr[i]]++;
         }
-        int count = 0;
         for(int i=0; i<arr.size(); i++){
-            if(mpp[arr[i]] == 1){
-                count++;
-                if(count == k) return arr[i];
+            if(mp[arr[i]] == 1){
+                cnt++;
+
+                if(cnt == k) return arr[i];
             }
         }
         return "";
-
     }
 };
