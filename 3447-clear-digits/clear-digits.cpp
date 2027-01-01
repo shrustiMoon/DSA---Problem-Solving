@@ -1,16 +1,17 @@
 class Solution {
 public:
     string clearDigits(string s) {
-        string st;
-        
-        for(char c : s){
-            if(isdigit(c)){
-                st.pop_back();
-            }
-            else{
-                st.push_back(c);
-            }
+        stack<char>st;
+        for(int i=0; i<s.size(); i++){
+            if(isdigit(s[i])) st.pop();
+            else st.push(s[i]);
+        } 
+        string ans = "";
+        while(!st.empty()){
+            ans += st.top();
+            st.pop();
         }
-        return st;
+        reverse(ans.begin(), ans.end());
+        return ans;
     }
 };
