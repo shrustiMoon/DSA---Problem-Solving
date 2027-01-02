@@ -1,11 +1,10 @@
 class Solution {
 public:
     int countKeyChanges(string s) {
-        int count = 0 ;
-        for(int i =1; i<s.length(); i++){
-            if(tolower(s[i])!=tolower(s[i-1]))
-               count++;
+        int cnt = 0;
+        for(int i=0; i<s.size()-1; i++){
+            if(tolower(s[i])!=tolower(s[i+1])) cnt++;
         }
-        return count;
+        return cnt;
     }
 };
