@@ -1,12 +1,11 @@
 class Solution {
 public:
     bool isAcronym(vector<string>& words, string s) {
-        if(words.size() != s.size()) 
-           return false;
+        string ans = "";
         for(int i=0; i<words.size(); i++){
-            if(words[i][0] != s[i]) 
-               return false;
+            ans += words[i][0];
         }
-        return true;
+        if(s == ans) return true;
+        else return false;
     }
 };
