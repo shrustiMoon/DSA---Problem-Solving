@@ -1,13 +1,17 @@
 class Solution {
 public:
     bool isBalanced(string num) {
-        int even_sum = 0;
-        int odd_sum = 0;
+        int sum_even = 0;
+        int sum_odd = 0;
         for(int i=0; i<num.size(); i++){
-            if(i%2 == 0) even_sum += (num[i]-'0');
-            else odd_sum += (num[i]-'0');
+            if(i%2==0){
+                sum_even += num[i]-'0';
+            }
+            else{
+                sum_odd += num[i]-'0';
+            }
         }
-        if(even_sum == odd_sum) return true;
-        else return false;
+        if(sum_even == sum_odd) return true;
+        return false;
     }
 };
