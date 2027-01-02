@@ -1,16 +1,20 @@
 class Solution {
 public:
     int maximumNumberOfStringPairs(vector<string>& words) {
-            unordered_set<string> st;
-            int count = 0;
+        unordered_set<string>st;
+        int cnt = 0;
+        for(int i=0; i<words.size(); i++){
+            string rev = words[i];
+            reverse(rev.begin(), rev.end());
 
-            for(string word : words){
-                string rev = word;
-                reverse(rev.begin(), rev.end());
-
-                if(st.find(rev) != st.end()) count++;
-                else st.insert(word);
+            if(st.find(rev) != st.end()){
+                cnt++;
+                st.erase(rev);
             }
-            return count;
+            else{
+                st.insert(words[i]);
+            }
+        }
+        return cnt ;
     }
 };
